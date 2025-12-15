@@ -1,0 +1,64 @@
+{
+    "game_area": {
+        "top": 54,
+        "left": 19,
+        "width": 659,
+        "height": 543
+    },
+    "vision": {
+        "detection_method": "adaptive",
+        "player_hsv_lower": [0, 50, 50],
+        "player_hsv_upper": [180, 255, 255],
+        "player_area_x_range": [0.1, 0.35],
+        "obstacle_hsv_lower": [0, 0, 0],
+        "obstacle_hsv_upper": [180, 255, 120],
+        "use_edge_detection": true,
+        "use_motion_detection": true,
+        "background_threshold": 200,
+        "min_obstacle_area": 1000,
+        "min_player_area": 200,
+        "game_over_template": "templates/game_over.png",
+        "player_template": "templates/player.png"
+    },
+    "controls": {
+        "input_method": "mouse",
+        "jump_key": "space",
+        "click_x": 300,
+        "click_y": 300,
+        "action_delay": 0.05,
+        "humanize_input": true,
+        "reaction_jitter_range": [0.005, 0.030],
+        "hold_duration_range": [0.050, 0.150]
+    },
+    "rl_params": {
+        "learning_rate": 0.00025,
+        "gamma": 0.99,
+        "epsilon_start": 1.0,
+        "epsilon_end": 0.01,
+        "epsilon_decay": 0.99995,
+        "memory_size": 100000,
+        "batch_size": 32,
+        "state_size": 4,
+        "action_size": 2,
+        "target_update_freq": 1000,
+        "frame_stack": 4,
+        "use_double_dqn": true,
+        "use_dueling_dqn": false
+    },
+    "training": {
+        "episodes": 5000,
+        "max_steps_per_episode": 10000,
+        "save_freq": 100,
+        "log_freq": 10,
+        "render_training": false,
+        "checkpoint_dir": "models",
+        "log_dir": "logs"
+    },
+    "rewards": {
+        "alive": 0.1,
+        "pass_obstacle": 10.0,
+        "death": -100.0,
+        "height_penalty_factor": 0.01,
+        "center_bonus": 0.05
+    }
+}
